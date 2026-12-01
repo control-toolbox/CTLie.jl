@@ -23,14 +23,6 @@ expressed instead as a fixed matrix/vector applied via `*`/`sum`/broadcast, all 
 lower to GPU kernels. The one exception is the last testset below, which deliberately
 keeps literal indexing to demonstrate that the *default* (non-GPU) backend fails on a
 device array — see its comment.
-
-Known limitation (`Test.@test_broken` below, not a test bug): a Lie **bracket**
-(vector-output `ad`, and `@Lie` which expands to one) chains two pushforwards where the
-second one's tangent direction is itself a CuArray — this trips Mooncake's CUDA
-extension (`ValueAndPullbackReturnTypeError` on an embedded stream pointer). The Lie
-**derivative** (scalar output, a single pushforward) is unaffected, as are `Poisson`,
-`Lift`, and `∂ₜ`. See the two `ad() Lie bracket on device` / `@Lie macro on device`
-testsets for the full explanation.
 """
 
 module TestGPUDG
@@ -96,15 +88,11 @@ function test_gpu_dg()
             Y(x) = Cg * x   # [0, x1]
             # [X, Y] = J_Y*X - J_X*Y = (C*B - B*C)*x = [-x1, x2] (hand-checked)
             XY = CTLie.ad(X, Y; ad_backend=GPU_BACKEND)
-            # Known limitation: a Lie bracket chains two pushforwards, and the second
-            # one's tangent direction is itself a CuArray produced by the first. On
-            # Mooncake's CUDA extension this throws `ValueAndPullbackReturnTypeError:
-            # Found a value of type Ptr{CUDACore.CUstream_st} in output` — it walks a
-            # CuArray's internal memory-management struct and refuses the embedded
-            # stream pointer. The scalar-output case (Lie derivative, testset above)
-            # is unaffected — only one pushforward, no CuArray-valued tangent.
-            # Upstream: Mooncake.jl / DifferentiationInterface.jl.
-            Test.@test_broken begin
+            # A Lie bracket chains two pushforwards, the second one's tangent direction
+            # being itself a CuArray produced by the first. Mooncake's CUDA extension used to
+            # throw `ValueAndPullbackReturnTypeError` on it; it no longer does (Mooncake 0.5.74,
+            # CUDA 6.5.1), so this is a plain test.
+            Test.@test begin
                 r = XY(_dev([1.0, 2.0]))
                 Array(r) ≈ [-1.0, 2.0]
             end
@@ -155,9 +143,9 @@ function test_gpu_dg()
             X = Data.VectorField(x -> Bg * x; is_autonomous=true, is_variable=false)
             Y = Data.VectorField(x -> Cg * x; is_autonomous=true, is_variable=false)
             mac = CTLie.@Lie [X, Y] ad_backend = GPU_BACKEND
-            # @Lie expands to a Lie bracket internally — same Mooncake/CuArray
-            # pushforward limitation as "ad() Lie bracket on device" above.
-            Test.@test_broken begin
+            # @Lie expands to a Lie bracket internally: same chained pushforwards as in
+            # "ad() Lie bracket on device" above.
+            Test.@test begin
                 r = mac(_dev([1.0, 2.0]))
                 Array(r) ≈ [-1.0, 2.0]
             end
