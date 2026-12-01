@@ -4,6 +4,7 @@ authors = ["Olivier Cots"]
 version = "0.3.1"
 
 [deps]
+ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
 CTBase = "54762871-cc72-4466-b8e8-f6c8b58076cd"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
@@ -12,7 +13,7 @@ MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
 ADTypes = "1"
 Aqua = "0.8"
 BenchmarkTools = "1"
-CTBase = "0.30"
+CTBase = "0.30.17"
 CUDA = "6"
 DifferentiationInterface = "0.7"
 DocStringExtensions = "0.9, 0.10"
@@ -24,7 +25,6 @@ Test = "1"
 julia = "1.10"
 
 [extras]
-ADTypes = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
 BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
 CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
@@ -35,4 +35,4 @@ Mooncake = "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["ADTypes", "Aqua", "BenchmarkTools", "CUDA", "DifferentiationInterface", "ForwardDiff", "JET", "Mooncake", "Test"]
+test = ["Aqua", "BenchmarkTools", "CUDA", "DifferentiationInterface", "ForwardDiff", "JET", "Mooncake", "Test"]

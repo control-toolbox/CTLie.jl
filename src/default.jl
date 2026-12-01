@@ -74,8 +74,10 @@ The new backend will be used by [`CTLie.ad`](@extref), [`CTLie.Poisson`](@extref
 [`CTLie.∂ₜ`](@extref) when no explicit `ad_backend` keyword argument is provided.
 
 # Arguments
-- `ad_backend::Differentiation.AbstractADBackend`: The AD backend to use, e.g. a CPU or
-  GPU [`CTBase.Differentiation.DifferentiationInterface`](@extref CTBase).
+- `ad_backend`: The AD backend to use, e.g. a CPU or GPU
+  [`CTBase.Differentiation.DifferentiationInterface`](@extref CTBase), or an ADTypes backend
+  such as `AutoForwardDiff(chunksize=1)`, wrapped in a CPU `DifferentiationInterface` by
+  [`CTBase.Differentiation.as_ad_backend`](@extref CTBase).
 
 # Returns
 - `nothing`
@@ -90,24 +92,29 @@ dg_ad_backend!(Differentiation.DifferentiationInterface())
 
 See also: [`CTLie.dg_ad_backend`](@extref), [`CTLie.ad`](@extref), [`CTLie.Poisson`](@extref), [`CTLie.∂ₜ`](@extref)
 """
-function dg_ad_backend!(ad_backend::Differentiation.AbstractADBackend)
-    DG_AD_BACKEND[] = ad_backend
+function dg_ad_backend!(
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}
+)
+    DG_AD_BACKEND[] = Differentiation.as_ad_backend(ad_backend)
     return nothing
 end
 
-# Resolution: NotProvided → global ref; AbstractADBackend → itself
+# Resolution: NotProvided → global ref; AbstractADBackend → itself; ADTypes → wrapped
 """
 Resolve the AD backend from a keyword argument.
 
 If `NotProvided`, returns the global backend. If an `AbstractADBackend`, returns it
-unchanged.
+unchanged. If an ADTypes backend, wraps it in a CPU `DifferentiationInterface` (see
+[`CTBase.Differentiation.as_ad_backend`](@extref CTBase)).
 
 # Arguments
 - `::CTBase.Core.NotProvidedType`: Sentinel value indicating no backend specified.
 - `ad_backend::Differentiation.AbstractADBackend`: Backend to use as-is.
+- `ad_backend::ADTypes.AbstractADType`: ADTypes backend to wrap.
 
 # Returns
 - `Differentiation.AbstractADBackend`: The resolved backend.
 """
 _resolve_backend(::CTBase.Core.NotProvidedType) = DG_AD_BACKEND[]
 _resolve_backend(ad_backend::Differentiation.AbstractADBackend) = ad_backend
+_resolve_backend(ad_backend::ADTypes.AbstractADType) = Differentiation.as_ad_backend(ad_backend)
