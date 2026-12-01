@@ -1,0 +1,68 @@
+# The request of the release of CTLie v0.3.2, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.3.2.md.
+
+[release]
+package = "CTLie"
+version = "0.3.2"
+kind = "stable"
+mode = "autonomous"            # supervised or autonomous: the human's choice
+requested_by = "ocots"    # the GitHub login of the person who validated the proposal
+reference = "0.3.1"
+base = "9c771c58457733ebee9fd767b78d156a2f23b233"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "1e3c803"
+
+[facts]
+expected_version = "0.3.2"
+breaking = false
+feature = true
+rel4 = true
+rel7 = 9
+jump = "none"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-72"
+what = "#72 fix(docs): append repo root to LOAD_PATH — touches docs; not cited in the changelog since `v0.3.1`"
+verdict = "not-user-facing"
+note = "Docs build only: the repository root is appended to LOAD_PATH when building the documentation."
+
+[[review]]
+id = "pr-84"
+what = "#84 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v0.3.1`"
+verdict = "not-user-facing"
+note = "Automated JuliaFormatter run: formatting only, no behaviour change."
+
+[[review]]
+id = "pr-86"
+what = "#86 chore: pin ct-conventions v0.14.0; build the docs with --project=docs — touches docs; not cited in the changelog since `v0.3.1`"
+verdict = "not-user-facing"
+note = "Pins ct-conventions v0.14.0 and builds the docs with --project=docs: tooling only."
+
+[[review]]
+id = "pr-89"
+what = "#89 ad_backend= accepts an ADTypes backend — touches Project.toml, docs, src; not cited in the changelog since `v0.3.1`"
+verdict = "covered"
+note = "Described under New Features of [Unreleased]: ad_backend= accepts an ADTypes backend."
+
+[[review]]
+id = "dep-ADTypes"
+what = "`ADTypes`: absent → deps"
+verdict = "covered"
+note = "ADTypes moved to [deps] for #89; described in the same New Features entry."
+
+[[review]]
+id = "compat-ADTypes"
+what = "`[compat]` of `ADTypes`: `none` → `1`"
+verdict = "covered"
+note = "The compat bound ADTypes 1 is that of the new dependency, part of #89."
+
+[[review]]
+id = "compat-CTBase"
+what = "`[compat]` of `CTBase`: `0.30` → `0.30.17`"
+verdict = "covered"
+note = "CTBase 0.30.17 provides Differentiation.as_ad_backend, which #89 calls; the New Features entry names it."
