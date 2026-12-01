@@ -24,6 +24,7 @@ module CTLie
 # ==============================================================================
 
 using DocStringExtensions: TYPEDEF, TYPEDSIGNATURES
+using ADTypes: ADTypes
 using CTBase: CTBase
 using CTBase: Data
 using CTBase: Differentiation

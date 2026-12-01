@@ -6,6 +6,7 @@ This document describes breaking changes in CTLie.jl releases and how to migrate
 
 ## Non-breaking note (Unreleased)
 
+- **`ad_backend=` accepts an ADTypes backend** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)): the type of the keyword of `ad`, `Poisson`, `∂ₜ` and of `dg_ad_backend!` is widened to `Union{AbstractADBackend, ADTypes.AbstractADType, NotProvidedType}`; an ADTypes backend is wrapped in a CPU `DifferentiationInterface`. `ADTypes` moves from a test dependency to a dependency (it was already a dependency of CTBase), and the compat on CTBase requires `0.30.17`. **No breaking change**: every call that worked gives the same result; no migration required.
 - **Documentation and CI only**: the `Release` caller and the pins of ct-conventions and ct-agents. **No breaking change**; no migration required.
 
 ## [0.3.0] - 2026-10-10

@@ -9,7 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ New Features
+
+- **`ad_backend=` accepts an ADTypes backend** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)):
+  `ad`, `Poisson`, `∂ₜ`, `@Lie` and `dg_ad_backend!` take either a strategy
+  (`AbstractADBackend`), as before, or an ADTypes backend such as
+  `AutoForwardDiff(chunksize=1)`, wrapped in a CPU `DifferentiationInterface` by
+  `CTBase.Differentiation.as_ad_backend`. This is the form a `Flow` of CTFlows takes, so one
+  value now works everywhere. A GPU backend is still given as a strategy.
+
 ### 🧪 Testing
+
+- `test_ad_backend_forms_dg.jl`: every operation, and `@Lie`, give the same result with both
+  forms; `dg_ad_backend!` with an ADTypes backend; any other value is still rejected.
 
 - Release workflows: `ReleaseGate.yml` (the gate of a release PR, `REL1`–`REL7`) and
   `ReleaseTag.yml` (tag and GitHub release of a merged release PR) call CTActions;

@@ -101,10 +101,9 @@ CTBase.DevTools.repl_without_extensions(
 )
 ```
 
-`ad_backend` takes a [`CTBase.Differentiation.AbstractADBackend`](@extref CTBase) — never a raw
-`ADTypes.AbstractADType` — so that the choice of execution device (CPU or GPU) and the
-choice of underlying AD implementation are both explicit and swappable without
-touching CTLie itself:
+`ad_backend` takes a [`CTBase.Differentiation.AbstractADBackend`](@extref CTBase), a
+strategy that carries both the execution device (CPU or GPU) and the underlying AD
+implementation, so that both are swappable without touching CTLie itself:
 
 ```julia
 using CTBase: CTBase, Differentiation
@@ -115,6 +114,19 @@ cpu_backend = Differentiation.DifferentiationInterface()
 # GPU: AutoMooncake (Mooncake must be loaded to differentiate)
 gpu_backend =
     Differentiation.DifferentiationInterface{CTBase.Strategies.GPU}()
+```
+
+It also takes an `ADTypes.AbstractADType`, such as `AutoForwardDiff(chunksize=1)`, as the
+`ad_backend` option of a `Flow` does in CTFlows: the backend is then wrapped in a **CPU**
+`DifferentiationInterface` by
+[`CTBase.Differentiation.as_ad_backend`](@extref CTBase). A GPU backend is always given as a
+strategy, with its parameter:
+
+```julia
+using ADTypes: AutoForwardDiff
+
+ad(X, Y; ad_backend=AutoForwardDiff(chunksize=1))   # same as the strategy below
+ad(X, Y; ad_backend=Differentiation.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1)))
 ```
 
 The global default backend is read and set with
