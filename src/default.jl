@@ -117,4 +117,6 @@ unchanged. If an ADTypes backend, wraps it in a CPU `DifferentiationInterface` (
 """
 _resolve_backend(::CTBase.Core.NotProvidedType) = DG_AD_BACKEND[]
 _resolve_backend(ad_backend::Differentiation.AbstractADBackend) = ad_backend
-_resolve_backend(ad_backend::ADTypes.AbstractADType) = Differentiation.as_ad_backend(ad_backend)
+function _resolve_backend(ad_backend::ADTypes.AbstractADType)
+    return Differentiation.as_ad_backend(ad_backend)
+end

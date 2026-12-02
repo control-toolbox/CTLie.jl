@@ -40,7 +40,9 @@ See also: [`CTLie.ad`](@extref), [`CTLie.Poisson`](@extref), [`CTLie.Lift`](@ext
 function ad(
     X::Function,
     foo::Function;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
     is_autonomous::Bool=Data.__is_autonomous(),
     is_variable::Bool=Data.__is_variable(),
 )
@@ -94,7 +96,9 @@ function ad(
     foo::Function,
     ::Type{TD},
     ::Type{VD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {TD<:Traits.TimeDependence,VD<:Traits.VariableDependence}
     backend = _resolve_backend(ad_backend)
     return _ad(X, foo, backend, TD, VD)

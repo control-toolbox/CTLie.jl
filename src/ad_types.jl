@@ -36,7 +36,9 @@ See also: [`CTLie.ad`](@extref)
 function ad(
     X::Data.AbstractVectorField{TD,VD,MDX},
     Y::Data.AbstractVectorField{TD,VD,MDY};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD<:Traits.TimeDependence,
     VD<:Traits.VariableDependence,
@@ -89,7 +91,9 @@ See also: [`CTLie.ad`](@extref)
 function ad(
     X::Data.AbstractVectorField{TD,VD,MDX},
     f::Function;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD<:Traits.TimeDependence,
     VD<:Traits.VariableDependence,
@@ -126,7 +130,9 @@ See also: [`CTLie.ad`](@extref)
 function ad(
     X::Data.AbstractVectorField{TD1,VD1,MDX},
     Y::Data.AbstractVectorField{TD2,VD2,MDY};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD1<:Traits.TimeDependence,
     VD1<:Traits.VariableDependence,
@@ -161,7 +167,9 @@ See also: [`CTLie.Poisson`](@extref)
 function ad(
     ::Data.AbstractHamiltonian,
     ::Data.AbstractHamiltonian;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
@@ -183,7 +191,9 @@ Error method for Hamiltonian as first operand in Lie bracket.
 function ad(
     ::Data.AbstractHamiltonian,
     ::Any;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
@@ -215,7 +225,9 @@ See also: [`CTLie.Poisson`](@extref)
 function ad(
     ::Any,
     ::Data.AbstractHamiltonian;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
