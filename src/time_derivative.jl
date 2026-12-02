@@ -42,7 +42,9 @@ See also: [`CTLie.∂ₜ`](@extref)
 """
 function ∂ₜ(
     f::Function;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     backend = _resolve_backend(ad_backend)
     return TimeDeriv_F{typeof(f),typeof(backend)}(f, backend)
@@ -84,7 +86,9 @@ See also: [`CTLie.∂ₜ`](@extref)
 """
 function ∂ₜ(
     X::Data.AbstractHamiltonianVectorField{TD,VD,MD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD<:Traits.TimeDependence,
     VD<:Traits.VariableDependence,
@@ -218,7 +222,9 @@ See also: [`CTLie.∂ₜ`](@extref)
 """
 function ∂ₜ(
     X::Data.AbstractVectorField{TD,VD,MD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD<:Traits.TimeDependence,
     VD<:Traits.VariableDependence,
@@ -308,7 +314,9 @@ See also: [`CTLie.∂ₜ`](@extref)
 """
 function ∂ₜ(
     H::Data.AbstractHamiltonian{TD,VD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {TD<:Traits.TimeDependence,VD<:Traits.VariableDependence}
     backend = _resolve_backend(ad_backend)
     closure = _∂ₜ_ham(H, backend, TD, VD)

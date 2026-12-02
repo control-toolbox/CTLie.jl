@@ -37,7 +37,9 @@ See also: [`CTLie.Poisson`](@extref), [`CTLie.ad`](@extref), [`CTLie.Lift`](@ext
 function Poisson(
     H::Function,
     G::Function;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
     is_autonomous::Bool=Data.__is_autonomous(),
     is_variable::Bool=Data.__is_variable(),
 )
@@ -84,7 +86,9 @@ function Poisson(
     G::Function,
     ::Type{TD},
     ::Type{VD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {TD<:Traits.TimeDependence,VD<:Traits.VariableDependence}
     backend = _resolve_backend(ad_backend)
     return _Poisson(H, G, backend, TD, VD)
@@ -236,7 +240,9 @@ See also: [`CTLie.Poisson`](@extref), [`CTLie.ad`](@extref)
 function Poisson(
     H::Data.AbstractHamiltonian{TD,VD},
     G::Data.AbstractHamiltonian{TD,VD};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {TD<:Traits.TimeDependence,VD<:Traits.VariableDependence}
     backend = _resolve_backend(ad_backend)
     closure = _Poisson(H, G, backend, TD, VD)
@@ -268,7 +274,9 @@ See also: [`CTLie.Poisson`](@extref)
 function Poisson(
     H::Data.AbstractHamiltonian{TD1,VD1},
     G::Data.AbstractHamiltonian{TD2,VD2};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 ) where {
     TD1<:Traits.TimeDependence,
     VD1<:Traits.VariableDependence,
@@ -301,7 +309,9 @@ See also: [`CTLie.ad`](@extref)
 function Poisson(
     ::Data.AbstractVectorField,
     ::Data.AbstractVectorField;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
@@ -323,7 +333,9 @@ Error method for VectorField as first operand in Poisson bracket.
 function Poisson(
     ::Data.AbstractVectorField,
     ::Any;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
@@ -355,7 +367,9 @@ See also: [`CTLie.ad`](@extref)
 function Poisson(
     ::Any,
     ::Data.AbstractVectorField;
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType}=__dg_ad_backend(),
+    ad_backend::Union{
+        Differentiation.AbstractADBackend,ADTypes.AbstractADType,CTBase.Core.NotProvidedType
+    }=__dg_ad_backend(),
 )
     return throw(
         Exceptions.IncorrectArgument(
