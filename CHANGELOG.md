@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-01
+
 ### ✨ New Features
 
 - **`ad_backend=` accepts an ADTypes backend** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)):
