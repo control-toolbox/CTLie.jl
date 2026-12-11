@@ -30,7 +30,7 @@ and on the typed objects of CTBase
     like the mathematics. Everything else, including the typed objects from CTBase, is
     accessed by qualified path (`Data.VectorField`, `CTLie.LiftedHamiltonianFunction`, …).
 
-!!! tip "[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/control-toolbox/CTLie.jl)"
+!!! tip "[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue.svg)](https://deepwiki.com/control-toolbox/CTLie.jl)"
     DeepWiki offers an interactive, AI-generated overview of this codebase. Answers may be
     inaccurate — use this documentation as the source of truth.
 
